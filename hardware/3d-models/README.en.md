@@ -2,11 +2,13 @@
 
 [简体中文](README.md) | English
 
-This directory is reserved for PWKS2 enclosure, PCB, and assembly models.
-Verified STEP, STL, or 3MF files have not yet been supplied. Concept images,
-interface screenshots, and models of other products are not substitutes.
+Download the STL files for the enclosure and controls.
 
-Future files should identify hardware revision, units, origin/orientation,
-file format, assembly purpose, and permitted uses. See
-[hardware specifications](../../docs/hardware-spec.en.md) and
-[schematics](../schematics/README.en.md) for the related documentation.
+- [V4-power switch](<V4-power switch.stl>)
+- [V4-push button V2 001](<V4-push button V2 001.stl>)
+- [V4-push button V2 002](<V4-push button V2 002.stl>)
+- [V4-push button V2 003](<V4-push button V2 003.stl>)
+- [V4-shell-A](<V4-shell-A.stl>)
+- [V4-shell-B](<V4-shell-B.stl>)
+- [V4-shell-C-blank](<V4-shell-C-blank.stl>)
+- [V4-turnner](<V4-turnner.stl>)

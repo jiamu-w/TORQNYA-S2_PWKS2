@@ -1,13 +1,12 @@
 {
-  "firmware_version": "1.10.45",
-  "source_commit": "56baa989f9a2fad3681c345e5f0ff6efd3d56085",
+  "firmware_version": "1.10.56",
+  "source_commit": "d39f8d43d20c30b31f3926a9170ca35fae535f57",
   "description": "Host renders with synthetic data; not device photos or hardware acceptance.",
   "sources": {
-    "firmware/ui/ui_main.c": "65a259725489916be3ccd9a2e8cf65c29221b511b5c9e63bd0bf4bdc8457f68f",
-    "firmware/ui/ui_boot_pin.c": "243aa14363fa6e5e5c6519f0da85a94c83f0640e7303ba13fa970ba8b1aa1c26",
-    "firmware/ui/ui_busy.c": "6bb18d67a64b8fbf64ac45ecdd39b2a192af902a6bdd882ad178fe1273d667c0",
+    "firmware/ui/ui_main.c": "f6b541a63885d1451b0167cff58288a72280e8dd8403dbeb3ff4b912fc388bca",
+    "firmware/ui/ui_boot_pin.c": "32077aaed55e62739e77058635ffccc4d2ad61562c70978f5bceb66eb1ff0da9",
+    "firmware/ui/ui_busy.c": "e15825abe79f0bcc92744c8ee082d9d5005b591fb0b7d1e895dc38c51c691f29",
     "firmware/ui/ui_startup.c": "05d75f5d2a5011d99495a53ab8c88abcf1dd564e895a84bbf7507fecef4a2919",
-    "firmware/ui/icons/cat_front.h": "5449bc077b57bf16fe22073c8f051c3525a43041efe95b7b3341c83f7f1a8c34",
     "firmware/ui/icons/cat_startup.h": "f7a38f88a0bffa46c5ea853ae2609bad6be28516bf09efb4f7a5971a35d71e81",
     "firmware/app/app_main.c": "cbc7a09232040e8ebcf3ff840a25a5ca523c001a75157a16f95cac5817e69ec3",
     "firmware/app/gui_task.c": "9d7384ffe4a9354d9d3d12d084db400459945f9c521574d822d273d1a350e5d9",
@@ -18,27 +17,25 @@
     "assets/pixel_cat/v1/master.txt": "55317717fe9505a91ce89c50a769b930d7b414476093315e37b45ee56a18de0d",
     "assets/pixel_cat/v1/work.json": "a7b3e15614480a5b7cc29cf1a2e26944e09c43a04d364c5492582d1aaa8a6f2a",
     "assets/pixel_cat/v1/style-lock.json": "338ca60d6d4a561425388ecf91216ea9be5ff33a0c7e28eb41894d72eb3956a4",
-    "firmware/ui/icons/main_icons.h": "eca7b47a9501d7829dd393c01f0f2301314fabb9473b73fb0d787e385742a643",
-    "assets/pixel_cat/menu-v2/icons.json": "5986470cb0a5878bf1fce203a6bc45daf1c7c8c47db764d0e60c94c41edd6746",
-    "assets/pixel_cat/menu-v2/style-lock.json": "dd3c256d34ffec1d1c9d3650e590b8466a22519d91ef0558a7f68f6dc5b274bd",
+    "firmware/ui/icons/main_icons.h": "81d9a60ffe714de2663b10fe205d3bedabc60a225a26a5072f2a9d14c455d52a",
     "firmware/ui/ui_low_battery.c": "28e21f128c252b0ddd864bded8ef177eb97e10ed2d513200365141e218efa7b8",
     "firmware/ui/ui_low_battery.h": "d16e6b793c9810622c98b406728c760996caa6e6868d1afd0496266ea0cedb84",
     "firmware/ui/ui_appui.c": "a63fcceb5d8acbb5b8f285549f9566735b67f07954757e6e0ddfde8dd9d83561",
     "firmware/config/system_menu.json": "1a1b06bbc42f8cb58f45c12b85ed274ad1ec6b57b31143e6edfc687c3535f944",
     "firmware/config/system_menu.h": "e537a2bdfdb8eaa0035ecfec09fd02bb8e10eee5782f0eeb2627a0ca6dcdf8e0",
     "firmware/services/system_menu.py": "cede0a6fd7ab78025564d906dd20c6ccf5dfecdc145bdd3264d9b346b94aaa42",
-    "firmware/services/device_service.py": "b3902652dcaffeb779c86d99a116e06a988ad91a87d492ae163c01fa228eae95",
-    "firmware/services/web_assets.py": "a477540c41214da60bdce4b3b08d07b16cad2272fcf92195eae53e0f137565a8",
+    "firmware/services/device_service.py": "11e8700fc5fc5d352c88fe6d033788d400307d1a869922c050c4b6a372d51621",
+    "firmware/services/web_assets.py": "d0ff223262cfd4cb2a486344e53cd4111b69c4416821ee865821801b911cf49e",
     "playground/examples/interactive_demo.py": "92b299231b80f44a04f9e2dfd4aa2d971b7abe5f1c3d9b0d48ddb47452de736b",
-    "tests/ui_main_host/manual/main.c": "6b26f886611c81e65f12f3cbf641ac534298dfaa924d5a92187f755a0749e375",
-    "tests/ui_main_host/manual/boot.c": "ac904f9e89304d83c8848901bc202a54ba8757ad243c4a67eb7c8868d874364d",
+    "tests/ui_main_host/manual/main.c": "d8978af32658a573ac8dfcafdb13258b29e568369dda3d70433f06fc51a42a7d",
+    "tests/ui_main_host/manual/boot.c": "871c0b130b6b50eccf3da3dd074dafd6385fc7b0864275f7d41f29ff6b6929bc",
     "tests/ui_main_host/manual/appui.c": "54bc3d16eb1ef2c40f2a7221031d22e7cd112f1fba6183b7efd8b14f4fabe700",
     "tests/ui_main_host/manual/capture.h": "fcb0a3d9631b5d6638fcae0e95d6a2980e41499aafadaf148b8f50a9adac2589",
     "tests/ui_main_host/manual/web.py": "c090437be6f1fc1dab9048b79a5ec83b9a6992388cd1919e78987a3f939af796",
-    "assets/pixels/manifest.json": "340c4f9614bc9b30911fef9c6d2986fc8aed9230b0bc2fb297488a307f583f13",
-    "assets/pixels/generated.json": "2f4bad16d4d39669b143070adba08dc03ee35fff473938685b3b4c21ddfdb93a",
-    "scripts/generate_pixel_assets.py": "2a32be02dbf3fc844932f5a6239b8b30fd4c9fecbd0065963f695ba87acddd0a",
-    "scripts/generate_main_icons_from_png.py": "928b668c4b3e4da55006469412d34ca1e57e12416043ffd4efd89fa955072d50",
+    "assets/pixels/manifest.json": "ec7f311f381160950ad90f621a50779577e67b44959b2b1a03a9ad301a53a189",
+    "assets/pixels/generated.json": "51c9e45f11ff429d60b571b3103fef456f7b9416fd46722842393da53e8e028d",
+    "scripts/generate_pixel_assets.py": "eb78860ba19855ee5fb18e764b9b93665423753498cc6076777170da9c96cea6",
+    "scripts/generate_main_icons_from_png.py": "0de05ba781c9e9fb8be79622827b048f66f4f5e490d1853e3ad7911cde84541f",
     "firmware/ui/icons/battery_icons.h": "f40e08b3be3a9b1e08d80197e1bbee1a39dc6c49c78f12b26db99f2ac252d39e",
     "firmware/ui/icons/generator_arrow.h": "369adff3e98e95c17c45cad5a1ed63d668213d2bd1b5d330b25c38c4be7d7fa0",
     "firmware/ui/icons/appui_demo.h": "0a199b18f88c32906ac1fd3cd7de143220de686fb941426fbb4df3b2eb68bbe3",
@@ -46,10 +43,6 @@
     "assets/pixels/menu20/password.png": "1b8b94c55aa8482d4fbb758280a2b196f3ca3b37b84e774354d477c8649bfee9",
     "assets/pixels/menu20/playground.png": "fe6c49720f4e18365393878e7c625752c34463e5948d82b876a251a4c4f5f700",
     "assets/pixels/menu20/system.png": "244d03fe5c4bf40beed8a796b6d3116b76f563954a10843ea33ef25db180d4b9",
-    "assets/pixels/menu64/scripts.png": "4e92d6e66c5e79124ad589206d9a52f962615e3dc7b0d99e03e0df3f60dda32d",
-    "assets/pixels/menu64/password.png": "33f07818fdb49f1ec7e8ec5ac41cedec5b16b2c15d7359f5127b1b9314d4eeb1",
-    "assets/pixels/menu64/playground.png": "5f2e546541b6c95c767725aa2970070488dcdde52387a4250da8c9e3504e22ae",
-    "assets/pixels/menu64/system.png": "181181e4e497897361a91f2ab8404011f62fe75cfaa8b51fe0c13b6cefb107c2",
     "assets/pixels/cat_work/work-0.png": "d30bf65fe0effbc31b4e6e16fa61eb6cc8ce54e248f1556f629e01068fd928d0",
     "assets/pixels/cat_work/work-1.png": "a8fe5d234f57a5467c06089ff40586f28fe87641d57db726d89e20f715d0dcfd",
     "assets/pixels/cat_work/work-2.png": "d62d8f2f51f9136cfcc4328b5eaa8c8ed7ab02d52464e9321afc084fa5f066a5",
@@ -218,7 +211,20 @@
       "scale": 4,
       "image": "images/pin-blocked.png",
       "native": "images/native/pin-blocked.png",
-      "sha256": "546f4a86a8267dbb544323708ec787254465f2673c83133195ddf140aeb75659"
+      "sha256": "b1d9bce7c6edd092b9841693534114019ef9b35d904729025aa3442f3d300871"
+    },
+    {
+      "id": "pin-erased",
+      "zh": "已擦除内部密钥",
+      "en": "Internal keys erased",
+      "entry": "PIN entry after key erasure",
+      "kind": "lvgl-host",
+      "width": 128,
+      "height": 64,
+      "scale": 4,
+      "image": "images/pin-erased.png",
+      "native": "images/native/pin-erased.png",
+      "sha256": "17db6065cab9081648a4cec6712278c6155c0dfd18765343ea62230b2a80f553"
     },
     {
       "id": "pin-error",
@@ -806,6 +812,32 @@
       "sha256": "bad0ab08fb607830586ddc21fca32a2ed4ff691d8432392cc4d083808050418f"
     },
     {
+      "id": "key-rebuild",
+      "zh": "加密镜像重建确认",
+      "en": "Encrypted image rebuild confirmation",
+      "entry": "Unlock with an invalid key image",
+      "kind": "lvgl-host",
+      "width": 128,
+      "height": 64,
+      "scale": 4,
+      "image": "images/key-rebuild.png",
+      "native": "images/native/key-rebuild.png",
+      "sha256": "d95f399c4d7fea8e8be979efe12b2c1639e2f64bf5e6d13df0c357c89ed4b59e"
+    },
+    {
+      "id": "storage-progress",
+      "zh": "安全卷初始化进度",
+      "en": "Secure volume initialization progress",
+      "entry": "Create or rebuild a secure volume",
+      "kind": "lvgl-host",
+      "width": 128,
+      "height": 64,
+      "scale": 4,
+      "image": "images/storage-progress.png",
+      "native": "images/native/storage-progress.png",
+      "sha256": "8b8d0d56c5d26ba101ce4c14c35a971c421f0562b19a63c22d3294ba2b5b8bf2"
+    },
+    {
       "id": "fido-login-setting",
       "zh": "FIDO 登录策略",
       "en": "FIDO login policy",
@@ -984,7 +1016,7 @@
       "width": 1100,
       "height": 984,
       "image": "images/web-waiting-zh.png",
-      "sha256": "ea3a1d1a4c1ab33c92a57a4c95bc9f36fabce4c7fa8ca3846451b5dc13fa9573"
+      "sha256": "3be43064a80fc8901c85461dffef32e0d893ba4e685d6204d5b0ff7d383819cf"
     },
     {
       "id": "web-clock-zh",
@@ -1008,7 +1040,7 @@
       "width": 1100,
       "height": 906,
       "image": "images/web-settings-zh.png",
-      "sha256": "635ca79798100aaffa2cdab4da533a107e607542b6b41af9b64a66ed8f9f70ce"
+      "sha256": "529550205e29efdbffd3477b90a7ad6f3ec7e56ec8926e2e961a2a39ad0faef1"
     },
     {
       "id": "web-password-zh",
@@ -1080,7 +1112,7 @@
       "width": 1100,
       "height": 1155,
       "image": "images/web-backup-zh.png",
-      "sha256": "9404783fe7f5fa08a424d49703eff37f20e497a20b60a45deff69d2f8aca737d"
+      "sha256": "ba53b047d4ba3aefd19c66ba3e1a5c010459c68e0364df5eee60404159186bba"
     },
     {
       "id": "web-waiting-en",
@@ -1092,7 +1124,7 @@
       "width": 1100,
       "height": 959,
       "image": "images/web-waiting-en.png",
-      "sha256": "ce2dbde762f2cf408c09609d1ad2c94d63e8cd9b54d8178954f047c6f39d5b1b"
+      "sha256": "c6dd830daf51a5df8e4f037d86ffaf43ce9c709ed3eadd51d508b662a02b051f"
     },
     {
       "id": "web-clock-en",
@@ -1116,7 +1148,7 @@
       "width": 1100,
       "height": 900,
       "image": "images/web-settings-en.png",
-      "sha256": "98b1a32b52a9cc37fd05bc0ef475efaf6703ece2fe30814538fd67d8b46b57c4"
+      "sha256": "f5996bff1cf7aca3b55a2bdcf90e5b30f78209d93bafc523a9eff80915da689f"
     },
     {
       "id": "web-password-en",
@@ -1128,7 +1160,7 @@
       "width": 1100,
       "height": 1027,
       "image": "images/web-password-en.png",
-      "sha256": "c3a218a5a38f73e1474b40368edd8ff62cd1bad6cd50f18f9302d837d36b5d01"
+      "sha256": "f525afee730df2cbc5c4d77b070f24f8defdc464ab1bac8d4af14b59d4213399"
     },
     {
       "id": "web-account-en",
@@ -1188,7 +1220,7 @@
       "width": 1100,
       "height": 1120,
       "image": "images/web-backup-en.png",
-      "sha256": "9276eaef9da9b5cad49bd96d762ee413dcf91ffce981fba2d01a4c8d8e2fc946"
+      "sha256": "2f52db34cd7abb6b31ce83a1d087cc5d717749c5e28b81bdc348658a7ea4fcd2"
     }
   ]
 }

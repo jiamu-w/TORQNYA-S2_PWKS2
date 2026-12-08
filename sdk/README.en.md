@@ -3,7 +3,7 @@
 [简体中文](README.md) | English
 
 **SDK v2.4.0** · Minimum firmware contract: **v1.10.33** · Paired firmware:
-v1.10.45 · MicroPython v1.29.0.
+v1.10.56 · MicroPython v1.29.0.
 
 Use and modify the project-owned SDK royalty-free to develop and publish
 commercial or noncommercial apps, including closed-source apps. See the

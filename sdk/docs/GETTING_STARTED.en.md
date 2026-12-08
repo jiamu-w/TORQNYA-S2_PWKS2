@@ -3,7 +3,8 @@
 [中文详细资料](../README.md) | English
 
 
-For PWKS2 / ESP32-S2, firmware v1.10.45. USB product name: TORQNYA-S2.
+For PWKS2 / ESP32-S2, firmware v1.10.56. USB product name: TORQNYA-S2.
+
 
 ## 1. Start and unlock
 
@@ -19,7 +20,7 @@ bar correspond to the keys directly below them.
 For first-time secure storage setup, insert a suitable TF/microSD card, unlock the
 device, and select **System → Storage → Create secure storage** to create the
 64 MiB `key.img` container. Keep power connected during creation and writes.
-An existing valid container does not need to be recreated.
+The device checks an existing image each time you unlock. If it shows `Key image cannot open`, choose **Keep** to preserve it or **Rebuild** to confirm creation of an empty volume. Rebuilding requires an additional 64 MiB of free space. Restore credentials from a previously exported encrypted backup. Check `Init K …%` on the OLED for creation progress.
 Change the PIN at **System → Security → Change PIN**. Set the correct time before
 using TOTP.
 
@@ -30,8 +31,8 @@ computer from GitHub Releases. Before upgrading, export an encrypted backup from
 the web interface and save its eight-word passphrase separately.
 
 Safely eject any device disk mounted by your computer, then select
-**System → USB & Web → USB FW Update**. Confirm the newly enumerated ROM download
-serial port. Extract the firmware ZIP and follow its README:
+**System → Device → USB FW Update**. Confirm the newly enumerated ROM download
+serial port. For v1.10.55, follow the [dedicated upgrade steps](#upgrading-from-v11055-to-v11056) below. For other supported versions, extract the firmware ZIP and follow its README:
 
 ```sh
 python3 flash.py --check
@@ -42,6 +43,12 @@ On Windows, use `flash.cmd --port COM7`. Substitute your actual port.
 The default command updates only the application. For a first installation or
 an incompatible old partition layout, follow the firmware guide's `--full`
 instructions. These images support the current PWKS2 ESP32-S2 hardware only.
+
+### Upgrading from v1.10.55 to v1.10.56
+
+1. Unlock once with the correct PIN on the old firmware to clear the failure count. Save a unified encrypted backup and its eight-word passphrase. The count survives the upgrade, and a count of nine or more triggers key erasure on the first boot of the new firmware.
+2. Use the dedicated PIN journal upgrader supplied by the maintainer. Start with its read-only `--check` to verify the layout and planned writes. This version adds a PIN journal partition. The generic application update and `--full` paths cannot identify or migrate old LittleFS data in that area.
+3. If the device already displays `PIN GUARD DATA ERROR`, preserve its flash and TF card data and use the same dedicated tool to check it. After unlocking, check that your accounts and FIDO2 credentials still work.
 
 ## 3. Run Hello World
 

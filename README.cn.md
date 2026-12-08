@@ -10,7 +10,7 @@ PWKS2 是一台集成本地密码管理、TOTP、FIDO2、USB 键盘输入和 Mic
 
 **在兼容固件上，把 Python 文件复制到 TF 卡即可运行自己的应用，无需重新编译和烧录。**
 
-当前配套：**固件 v1.10.45 · SDK v2.4.0 · MicroPython v1.29.0**。
+文档基线为 **固件 v1.10.56 · SDK v2.4.0 · MicroPython v1.29.0**。
 
 ![主要界面概览](docs/images/overview-1.png)
 
@@ -21,7 +21,7 @@ PWKS2 是一台集成本地密码管理、TOTP、FIDO2、USB 键盘输入和 Mic
 | 目标 | 入口 |
 | --- | --- |
 | 第一次使用设备、安装或升级固件 | [快速开始](docs/getting-started.md) |
-| 了解完整操作、设置与故障处理 | [用户使用手册](docs/user-manual.md) |
+| 学习日常操作与设置 | [图文说明书](docs/user-manual-illustrated.md) · [完整参考手册](docs/user-manual.md) |
 | 查看硬件规格与外部接口 | [硬件规格](docs/hardware-spec.md) |
 | 使用AI辅助开发小程序 | [Playground开发指南](docs/playground-guide.md) |
 | 查询绘图、输入、网络及设备接口 | [API参考](docs/api-reference.md) |
@@ -78,7 +78,7 @@ Scripts 读取 TF 卡 `scripts/` 目录中的文本，并将内容输入到电�
 系统提供 HID 键盘、USB Serial、USB SD 和 USB Key 开关。
 USB SD 用于访问原始 TF 卡、复制应用和数据；USB Key 用于访问解密后的安全卷。
 导出磁盘期间设备暂停相应介质的本地访问，电脑安全弹出后恢复。
-固件升级通过 System → USB & Web → USB FW Update 进入 ROM 下载模式。
+固件升级通过 **System → Device → USB FW Update** 进入 ROM 下载模式。v1.10.55 设备请先查看[专用升级步骤](docs/getting-started.md#从-v11055-升级到-v11056)。
 
 ## 浏览器管理与加密备份
 

@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.en.md)
 
-真实LVGL/浏览器渲染，使用合成数据，不是实物照片。
+界面由 LVGL 和浏览器使用虚构数据渲染。
 
 | 图片 | 内容 |
 | --- | --- |
@@ -17,6 +17,7 @@
 | [pin-reverse](pin-reverse.png) | 换向确认 PIN / Reverse-confirm PIN |
 | [pin-wrong](pin-wrong.png) | PIN 重试等待 / PIN retry delay |
 | [pin-blocked](pin-blocked.png) | PIN 临时阻断 / PIN temporarily blocked |
+| [pin-erased](pin-erased.png) | 已擦除内部密钥 / Internal keys erased |
 | [pin-error](pin-error.png) | 启动错误状态 / Boot error state |
 | [key-warning](key-warning.png) | 密钥冗余告警 / Key redundancy warning |
 | [home-scripts](home-scripts.png) | 主菜单 Scripts / Home: Scripts |
@@ -62,6 +63,8 @@
 | [change-pin-new](change-pin-new.png) | 修改 PIN：新密码 / Change PIN: new PIN |
 | [change-pin-repeat](change-pin-repeat.png) | 修改 PIN：重复输入 / Change PIN: repeat PIN |
 | [storage-create](storage-create.png) | 创建安全存储 / Create secure storage |
+| [key-rebuild](key-rebuild.png) | 加密镜像重建确认 / Encrypted image rebuild confirmation |
+| [storage-progress](storage-progress.png) | 安全卷初始化进度 / Secure volume initialization progress |
 | [fido-login-setting](fido-login-setting.png) | FIDO 登录策略 / FIDO login policy |
 | [fido-register](fido-register.png) | 网站注册确认 / Website registration prompt |
 | [fido-login](fido-login.png) | 网站登录确认 / Website sign-in prompt |

@@ -1,10 +1,10 @@
 # PWKS2 User Manual
 
-Applies to **firmware v1.10.45** · ESP32-S2 · 128×64 monochrome OLED. Written 2026-11-02.
+Applies to **firmware v1.10.56** · ESP32-S2 · 128×64 monochrome OLED. Updated 2026-12-08.
 
 [中文说明书](user-manual.md) · [Complete screen gallery](images/README.en.md) · [Image provenance](images/README.en.md)
 
-Reading path: [Product introduction](../README.en.md) → this manual → [Developer guide (Chinese)](../sdk/docs/DEVELOPER_GUIDE.md).
+Reading path: [Product introduction](../README.md) → this manual → [Developer guide (Chinese)](../sdk/docs/DEVELOPER_GUIDE.md).
 
 PWKS2 combines local account tools with a programmable portable device. Python applications copied to the TF card can provide custom interfaces and peripheral logic. Developing applications against compatible firmware does not require recompiling or reflashing firmware; section 7 covers installation, AI assistance and available applications.
 
@@ -48,8 +48,7 @@ Do not interrupt initialization. Security initialization errors take priority ov
 3. Press F3 (Unlock) to open PIN entry. F1 (Back) clears input and returns to the clock.
    In the default mode, turn to choose a digit, press bottom-left Next to confirm each digit,
    and press Verify for the final digit.
-4. After unlocking, the service checks the card and creates missing `scripts`, `playground`,
-   and `playground_data` directories while preserving existing content.
+4. On each unlock, the device checks the `key.img` header and tries to mount the volume before handling menu operations or starting FIDO2. It also creates missing `scripts`, `playground`, and `playground_data` directories.
 5. For a new card without a secure volume, open **System → Storage → Create secure storage** and select Create.
    This creates a fixed **64 MiB** `key.img`. Provide enough free space and stable power;
    do not interrupt initialization or remove the card. An existing valid volume does not need recreation.
@@ -61,9 +60,17 @@ Do not interrupt initialization. Security initialization errors take priority ov
 
 ![Create secure storage](images/storage-create.png)
 
-If existing data matters, do not troubleshoot PIN errors by erasing NVS, recreating storage,
-or switching security build profiles. The encrypted image depends on device keys;
-copying the raw image to another unit does not make it immediately readable there.
+### Secure volume check and rebuild
+
+When the device confirms that the image is invalid, it displays `Key image cannot open`. Press **Keep** at the bottom right to preserve the image and return Home. Press **Rebuild** at the bottom left to confirm creation of an empty volume. For ordinary read errors, check the card and power first. The rebuild prompt requires a confirmed invalid image.
+
+![Encrypted image rebuild confirmation after unlocking](images/key-rebuild.png)
+
+Rebuilding requires **64 MiB** of additional free space. Creation and rebuild show `Init K …%`. The device removes the old image after the new volume mounts. **The replacement volume is empty.** Use a separate encrypted backup to restore passwords, TOTP data, and FIDO2/SSH credentials.
+
+![Secure volume initialization progress](images/storage-progress.png)
+
+The secure volume is tied to device keys. A raw `key.img` is a whole-volume snapshot for use with the original device keys. For migration, use [unified encrypted backup](#9-files-backup-and-restore).
 
 When the battery remains at or below **3.30V** without an active charging signal, the device
 shows a warning for at least 3 seconds, turns off the OLED and white LED, and enters deep sleep.
@@ -102,6 +109,10 @@ The hardware maintainer confirmed the battery and switch details on 2026-10-29. 
 Before using the switch, finish applications that write data, safely eject exported disks on the computer and allow backup/import to finish. Removing all power requires battery power to be switched off, USB disconnected and any external VBUS source removed. The switch does not perform a safe eject; low-voltage deep sleep does not physically disconnect external module power.
 
 Read the [14-pin wiring and resource guide](../sdk/docs/EXTERNAL_HARDWARE.md) before attaching modules. Connector current limits and simultaneous power sources require the actual board's power-path specifications.
+
+![TORQNYA S2 EX_IO connector pinout](../sdk/docs/images/torqnya-s2-ex-io-pinout.png)
+
+The drawing shows a 2×7 connector at 2.54mm pitch from the user's perspective with the device held upright. Its top, bottom, left and right match the physical device; pin #1 is at the bottom right. Signals use 3.3V logic; #1 is a 5V power pin. ADC labels describe chip capabilities; the current firmware still reserves ADC1 for battery measurement.
 
 ## 3. Locked clock and flashlights
 
@@ -315,6 +326,10 @@ Optional **Button only** replaces PIN with a button for some built-in-UV login r
 This is a nonstandard policy; it does not establish actual PIN verification or prevent a computer's
 ClientPIN prompt. A normal PIN change preserves credentials. There is no ordinary forgotten-PIN bypass.
 
+During `ssh-keygen -K`, turn to select resident SSH keys across applications, press F3 to export the selection or F1 to cancel. Long labels scroll horizontally; reading and export preparation show a waiting panel.
+Only keys created as resident keys are enumerated. Selection has no ordinary waiting timeout; actual processing remains bounded.
+Use `scripts/ssh_credential_id.py` to inspect the public handle in a local `id_ecdsa_sk` or `id_ed25519_sk` file. See [SSH credential enumeration](#6-fido2-authentication).
+
 ## 7. Scripts and Playground
 
 ![Playground files](images/playground.png)
@@ -390,6 +405,12 @@ Clock deletion and restoring defaults are web-only. Existing PIN, confirmation a
 
 Saved settings survive power cycles. Temporary authorizations and white LED levels are session state,
 not persistent settings.
+
+### Upgrading from v1.10.55 to v1.10.56
+
+Unlock once with the correct PIN to clear the failure count. Save a unified encrypted backup and its eight-word passphrase. The count survives the upgrade, and a count of nine or more triggers key erasure on the first boot of the new firmware.
+
+This upgrade adds the PIN journal partition. Open **System → Device → USB FW Update** to enter download mode, then use the [dedicated upgrade procedure](getting-started.en.md#upgrading-from-v11055-to-v11056) to check and migrate the old layout. If the device shows `PIN GUARD DATA ERROR`, preserve its flash and card data and use the same procedure to check the journal region.
 
 ### Time, time zone and Wi-Fi
 
@@ -478,8 +499,11 @@ See [Unified encrypted backup](#9-files-backup-and-restore).
 | Symptom | Action |
 | --- | --- |
 | LOCKED / PIN DATA ERROR | Verify the security build profile and preserve NVS, TF files and backups; avoid arbitrary reinitialization |
-| WRONG PIN / RETRY | Wait and retry; repeated errors can temporarily block verification without erasing data |
-| PIN BLOCKED | Restart as instructed; this is not the standard cumulative CTAP exhaustion policy |
+| WRONG PIN / RETRY | Three wrong PINs block the current round. Nine consecutive failures across restarts erase internal keys. A correct PIN clears the count |
+| PIN BLOCKED | Restart clears only the round block, not the persistent count; see [PIN erasure](#10-troubleshooting). This is a vendor policy |
+| KEYS ERASED PIN 1234 | A new MasterKey and PIN 1234 were created. Unlock with `1234` to keep or rebuild the old volume, then restore a separate backup onto an empty volume |
+| Key image cannot open | Choose Keep to preserve the image. Choose Rebuild if you have a backup and are ready for an empty volume |
+| NO SD SPACE / CHECK KEY.NEW/OLD | Free another 64 MiB for the first message. For the second, back up and inspect any `.secure/key.new` or `.secure/key.old` left by an interruption |
 | KEY… ERROR / BACK UP NOW | Key redundancy is degraded; back up when permitted and keep the original device |
 | SD ERR / STORAGE REQUIRED | Check card, power and encrypted-volume readiness; eject any host disk first |
 | EJECT HOST / USB SD BUSY | Safely eject on the computer and wait for Off |
@@ -492,5 +516,8 @@ See [Unified encrypted backup](#9-files-backup-and-restore).
 
 There is no ordinary forgotten-PIN bypass. Changing a PIN normally preserves credentials;
 erasing or recreating storage is not an equivalent operation.
+
+![Default PIN message after internal keys are erased](images/pin-erased.png)
+
 For all illustrations and representative error screens, see the [gallery](images/README.en.md).
 For technical details, use the [documentation index](api-reference.en.md).

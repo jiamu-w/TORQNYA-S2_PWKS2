@@ -2,8 +2,13 @@
 
 简体中文 | [English](README.en.md)
 
-当前尚未提供可确认的PWKS2外壳、PCB或整机STEP/STL/3MF模型。
-本目录保留资料入口，不以概念图、界面截图或其他产品模型替代。
+下载外壳及按键的 STL 文件。
 
-后续收录时标明硬件修订、单位、原点方向、文件格式、装配用途及授权范围。
-原理图见[原理图目录](../schematics/README.md)，接口资料见[硬件规格](../../docs/hardware-spec.md)。
+- [V4-power switch](<V4-power switch.stl>)
+- [V4-push button V2 001](<V4-push button V2 001.stl>)
+- [V4-push button V2 002](<V4-push button V2 002.stl>)
+- [V4-push button V2 003](<V4-push button V2 003.stl>)
+- [V4-shell-A](<V4-shell-A.stl>)
+- [V4-shell-B](<V4-shell-B.stl>)
+- [V4-shell-C-blank](<V4-shell-C-blank.stl>)
+- [V4-turnner](<V4-turnner.stl>)

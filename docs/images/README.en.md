@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | English
 
-Actual LVGL/browser renders using synthetic data, not product photographs.
+The images show LVGL and browser interfaces rendered with synthetic data.
 
 | Image | Contents |
 | --- | --- |
@@ -17,6 +17,7 @@ Actual LVGL/browser renders using synthetic data, not product photographs.
 | [pin-reverse](pin-reverse.png) | Reverse-confirm PIN |
 | [pin-wrong](pin-wrong.png) | PIN retry delay |
 | [pin-blocked](pin-blocked.png) | PIN temporarily blocked |
+| [pin-erased](pin-erased.png) | Internal keys erased |
 | [pin-error](pin-error.png) | Boot error state |
 | [key-warning](key-warning.png) | Key redundancy warning |
 | [home-scripts](home-scripts.png) | Home: Scripts |
@@ -62,6 +63,8 @@ Actual LVGL/browser renders using synthetic data, not product photographs.
 | [change-pin-new](change-pin-new.png) | Change PIN: new PIN |
 | [change-pin-repeat](change-pin-repeat.png) | Change PIN: repeat PIN |
 | [storage-create](storage-create.png) | Create secure storage |
+| [key-rebuild](key-rebuild.png) | Encrypted image rebuild confirmation |
+| [storage-progress](storage-progress.png) | Secure volume initialization progress |
 | [fido-login-setting](fido-login-setting.png) | FIDO login policy |
 | [fido-register](fido-register.png) | Website registration prompt |
 | [fido-login](fido-login.png) | Website sign-in prompt |

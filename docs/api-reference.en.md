@@ -2,7 +2,7 @@
 
 [简体中文](api-reference.md) | English
 
-Firmware v1.10.45 / SDK v2.4.0 / MicroPython v1.29.0.
+Firmware v1.10.56 / SDK v2.4.0 / MicroPython v1.29.0.
 The built-in modules and SDK contracts define the actual API. The four topic `.py`
 files are readable indexes for developers; do not deploy them or use them to
 replace built-in modules. Detailed contracts linked below currently use Chinese;

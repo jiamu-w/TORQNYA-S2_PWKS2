@@ -8,7 +8,7 @@ chips discussed for future products are not part of this release.
 | Item | Confirmed specification |
 | --- | --- |
 | MCU and build target | ESP32-S2 / LOLIN_S2_MINI; current Flash configuration: 4 MB |
-| Application environment | MicroPython v1.29.0; firmware v1.10.45 |
+| Application environment | MicroPython v1.29.0; firmware v1.10.56 |
 | Display | 128×64 monochrome OLED |
 | Input | Pushable rotary encoder; left F3, center F2, right F1 |
 | Wireless and USB | 2.4 GHz Wi-Fi; native USB keyboard / FIDO2 / controlled disk access / direct web management |
@@ -20,13 +20,19 @@ chips discussed for future products are not part of this release.
 
 Check the fitted cell's specifications for its permitted charging rate. Battery
 capacity and the configured current alone do not establish runtime or charge time.
-Dimensions, weight, power ratings, I²C pull-up values, and a connector orientation
-drawing have not yet been confirmed.
+Dimensions, weight, power ratings, and I²C pull-up values have not yet been confirmed.
 
 ## External 14-pin connector
 
 Connector pin numbers differ from GPIO numbers. Locate the connector's pin #1
 mark before wiring.
+
+![TORQNYA S2 EX_IO connector pinout](../sdk/docs/images/torqnya-s2-ex-io-pinout.png)
+
+The drawing shows a 2×7 connector at 2.54mm pitch. From left to right, the top row
+is 14, 12, 10, 8, 6, 4, 2 and the bottom row is 13, 11, 9, 7, 5, 3, 1. Pin #1 is
+at the bottom right. The drawing uses the user's perspective with the device held
+upright; its top, bottom, left and right match the physical device.
 
 | Pin | Signal | Connection / direction |
 | --- | --- | --- |
@@ -50,8 +56,4 @@ for electrical conditions, bus selection, and cleanup requirements.
 
 ## Hardware design files
 
-Directories are provided for [schematics](../hardware/schematics/README.en.md) and
-[3D models](../hardware/3d-models/README.en.md). Verified product schematic PDFs,
-EDA/PCB projects, and mechanical models have not yet been supplied. A pin table
-does not replace a schematic. Future files should identify their hardware revision,
-units, version, and permitted uses.
+The repository includes a [schematic PDF](../hardware/schematics/README.en.md) and [STL files for the enclosure and controls](../hardware/3d-models/README.en.md).

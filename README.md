@@ -1,6 +1,6 @@
 # PWKS2 / TORQNYA-S2
 
-[简体中文](README.CN.md) | English
+[简体中文](README.cn.md) | English
 
 **Keep your accounts at hand. Build your own tools with Python.**
 
@@ -13,7 +13,7 @@ tools. Its USB product name is **TORQNYA-S2**.
 **On compatible firmware, copy a Python file to the TF card and run your app
 without recompiling or flashing firmware.**
 
-Release: **firmware v1.10.45 · SDK v2.4.0 · MicroPython v1.29.0**.
+Documentation baseline is **firmware v1.10.56 · SDK v2.4.0 · MicroPython v1.29.0**.
 
 ![Device interface overview](docs/images/overview-1.png)
 
@@ -25,7 +25,7 @@ Reading path: this introduction → [User manual](docs/user-manual.en.md) →
 | Goal | Documentation |
 | --- | --- |
 | Set up the device or update firmware | [Getting started](docs/getting-started.en.md) |
-| Learn operations, settings, and troubleshooting | [User manual](docs/user-manual.en.md) |
+| Learn operations, settings, and troubleshooting | [Illustrated manual](docs/user-manual-illustrated.en.md) · [Full reference manual](docs/user-manual.en.md) |
 | Check specifications and external pins | [Hardware specifications](docs/hardware-spec.en.md) |
 | Develop an app with AI assistance | [Playground guide](docs/playground-guide.en.md) |
 | Find display, input, network, and device APIs | [API reference](docs/api-reference.en.md) |
@@ -93,7 +93,7 @@ System settings provide HID keyboard, USB Serial, USB SD, and USB Key switches.
 USB SD exposes the raw TF card for copying apps and data; USB Key exposes the
 decrypted secure volume. Local access to the relevant medium pauses during
 export and resumes after safe ejection. For firmware installation, select
-System → USB & Web → USB FW Update to enter ROM download mode.
+**System → Device → USB FW Update** to enter ROM download mode. For v1.10.55, see the [dedicated upgrade steps](docs/getting-started.en.md#upgrading-from-v11055-to-v11056) first.
 
 ## Browser management and encrypted backups
 
@@ -228,5 +228,4 @@ separate permission. Third-party materials retain their own licenses.
 
 [Interface images](docs/images/README.en.md) are actual LVGL/browser renders with
 synthetic data, not product photographs. The [schematics](hardware/schematics/README.en.md)
-and [3D models](hardware/3d-models/README.en.md) directories are ready for hardware
-files; verified design files have not yet been supplied.
+and [3D models](hardware/3d-models/README.en.md) directories contain a schematic PDF and mechanical STL files.

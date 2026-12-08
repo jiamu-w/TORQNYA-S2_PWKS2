@@ -4,7 +4,7 @@
 
 On compatible firmware, an app is Python source on the TF card. Edit, validate,
 copy, and run it without compiling or flashing the main firmware. This release
-pairs SDK v2.4.0 with firmware v1.10.45; the SDK's minimum firmware
+pairs SDK v2.4.0 with firmware v1.10.56; the SDK's minimum firmware
 contract remains v1.10.33.
 
 ## Choose an application form

@@ -1,10 +1,10 @@
 # PWKS2 使用说明书
 
-适用版本：**固件 v1.10.45** · ESP32-S2 · 128×64 单色 OLED。编写日期：2026-11-02。
+适用版本：**固件 v1.10.56** · ESP32-S2 · 128×64 单色 OLED。更新日期：2026-12-08。
 
 [English](user-manual.en.md) · [全部界面图册](images/README.md) · [配图来源](images/README.md)
 
-[产品介绍：为什么需要 PWKS2](../README.md) → 本使用手册 → [开发者指南：创造新功能](../sdk/docs/DEVELOPER_GUIDE.md)。
+[产品介绍：为什么需要 PWKS2](../README.cn.md) → 本使用手册 → [开发者指南：创造新功能](../sdk/docs/DEVELOPER_GUIDE.md)。
 
 PWKS2 同时是本地账号工具和可编程随身设备：可以使用现有功能，也可以把 Python 小程序复制到 TF 卡，直接运行自己的界面和外设逻辑。日常应用开发无需重新编译、烧录固件；第 7 节介绍安装、AI 辅助开发和已有程序。
 
@@ -41,7 +41,7 @@ OLED 菜单主要使用英文，网页可切换简体中文和 English。
 1. 确认设备已安装合适的 TF 卡。没有卡仍可使用锁屏时钟和手电，凭据功能需要安全存储。
 2. 开机显示锁屏时钟。默认 PIN 为 **1234**，已修改则输入自己的 PIN。
 3. 按 F3（Unlock）进入 PIN 页；按 F1（Back）清除输入并返回表盘。默认模式继续旋转选数字，按左下 Next 确认一位，最后按 Verify。
-4. 解锁后服务检查 TF 卡，并创建缺少的 `scripts`、`playground`、`playground_data` 目录，不清空已有内容。
+4. 每次解锁后，设备先验证已有 `key.img` 的卷头并尝试挂载，再处理主菜单操作和启动 FIDO2。设备也会补齐缺少的 `scripts`、`playground`、`playground_data` 目录。
 5. 新卡或尚无安全卷时，进入 **System → Storage → Create secure storage**。按左下 Create 开始创建固定 **64 MiB** 的 `key.img`。
    需要足够空间和稳定供电，初始化期间不要断电或拔卡。已有有效卷无需重建。
 6. 在 **System → Security → Change PIN** 修改默认 PIN，并校准时间、选择键盘布局。
@@ -52,8 +52,17 @@ OLED 菜单主要使用英文，网页可切换简体中文和 English。
 
 ![创建安全存储](images/storage-create.png)
 
-已有数据时不要通过重建、擦除 NVS 或更换安全构建配置来排查 PIN 错误。
-安全卷与设备密钥相关；原始镜像复制到另一台设备，不等于可以直接解密使用。
+### 安全卷检查与重建
+
+确认镜像无效时，屏幕显示 `Key image cannot open`。按右下 **Keep** 保留原镜像并返回主菜单。按左下 **Rebuild** 确认创建空卷。普通读卡错误时，先检查 TF 卡和供电；重建提示只在确认镜像无效时出现。
+
+![解锁后的加密镜像重建确认](images/key-rebuild.png)
+
+重建需要额外 **64 MiB** 空间。创建或重建时屏幕显示 `Init K …%`；新卷挂载成功后才删除旧镜像。**重建后的卷为空**，账号密码、TOTP 和 FIDO2/SSH 凭据需要通过独立的加密备份恢复。
+
+![安全卷初始化进度](images/storage-progress.png)
+
+安全卷与设备密钥绑定。原始 `key.img` 适合作为同设备密钥下的整卷快照；跨设备迁移使用[统一加密备份](#9-文件备份与恢复)。
 
 电池电压连续低于或等于 **3.30V** 且未检测到正在充电时，设备会显示低电压提醒，
 至少 3 秒后关闭 OLED 和白光 LED 并进入深睡。运行中每秒检测，连续 3 次低压才触发；
@@ -90,6 +99,10 @@ OLED 菜单主要使用英文，网页可切换简体中文和 English。
 使用开关前先退出正在写入的应用；USB 磁盘在电脑端安全弹出，备份/导入结束后再断电。需要完全移除供电时，既要关闭电池供电，也要断开 USB，并确认没有外部 VBUS 供电。开关不是软件安全弹出操作；低压深睡也不等于物理切断外部模块供电。
 
 外接模块前查阅[14 针接线与资源说明](../sdk/docs/EXTERNAL_HARDWARE.md)。不要用高负载外设推测连接器供电余量，也不要在电源路径未确认时并接多个 5V 电源。
+
+![TORQNYA S2 EX_IO 接口针脚图](../sdk/docs/images/torqnya-s2-ex-io-pinout.png)
+
+图示为2×7、2.54mm接口，采用用户将设备拿正时的视角，上下左右与实物一致，#1在右下角。信号脚为3.3V逻辑，#1为5V电源；图中ADC标记仅表示芯片能力，当前固件ADC1仍由电池测量占用。
 
 ## 3. 锁屏时钟与手电
 
@@ -274,6 +287,10 @@ Google、GitHub、Microsoft 和 SSH 等环境是否接受当前实现，需要�
 并返回 UV 标记，属于非标准策略，不能视为真实 PIN 身份验证，也不能阻止电脑自己的 ClientPIN 弹窗。
 正常修改 PIN 不删除既有凭据；没有普通“忘记 PIN”绕过入口。
 
+使用 `ssh-keygen -K` 下载驻留 SSH 密钥时，滚轮连续选择不同应用下的密钥，F3 导出所选项，F1 取消；长文字自动横向滚动，读取与导出准备显示等待画面。
+只有创建时请求驻留的密钥参与枚举。选择期间不因普通等待超时退出，实际读取与导出仍有处理期限。
+本地 `id_ecdsa_sk` / `id_ed25519_sk` 文件可用 `scripts/ssh_credential_id.py` 查看公开句柄，详见[SSH 凭据说明](#6-fido2-网站登录)。
+
 ## 7. Scripts 与 Playground
 
 ![Playground 列表](images/playground.png)
@@ -349,6 +366,12 @@ System 一级仅保留以下六类；F3/滚轮进入，F1逐级返回并保留�
 详细目录与操作边界见[System菜单](#8-system-设置参考)。
 
 设置成功后掉电保留；白光亮度、临时授权等会话状态不在此保证范围内。
+
+### 从 v1.10.55 升级到 v1.10.56
+
+先用正确 PIN 解锁一次，清零累计错误次数，并保存统一加密备份和八词口令。已有计数会跨升级保留，累计达到 9 次的设备在新固件首次启动时会启动密钥擦除。
+
+此升级新增 PIN 日志分区。通过 **System → Device → USB FW Update** 进入下载模式，按[专用升级说明](getting-started.md#从-v11055-升级到-v11056)检查设备并迁移旧分区。若显示 `PIN GUARD DATA ERROR`，保留芯片和 TF 卡数据，按同一升级说明检查日志区域。
 
 ### 时间、时区与 Wi-Fi
 
@@ -427,8 +450,11 @@ USB Key 显示的卷内根目录
 | 现象 | 处理 |
 | --- | --- |
 | LOCKED / PIN DATA ERROR | 使用正确固件安全配置，保留 NVS、TF 和备份；不要通过随意初始化修复 |
-| WRONG PIN / RETRY | 等待提示后重试；反复输错会临时阻断，按提示重启，不会自动清空数据 |
-| PIN BLOCKED | 本轮验证暂时阻断，重启解除；不是标准 CTAP 累计耗尽策略 |
+| WRONG PIN / RETRY | 等待后重试；每轮三错临时阻断，跨重启累计九错会擦除内部密钥，旧卷无法再解密；正确 PIN 清零累计值 |
+| PIN BLOCKED | 按提示重启只解除本轮阻断，不清累计错误。见 [PIN 擦除](#10-常见问题)，不是标准 CTAP 累计耗尽策略 |
+| KEYS ERASED PIN 1234 | 已生成新 MasterKey，PIN 恢复 `1234`。用 `1234` 解锁后，可保留旧卷或确认重建，再用独立备份恢复 |
+| Key image cannot open | 按 Keep 保留镜像；已有可用备份并确认要创建空卷时，按 Rebuild |
+| NO SD SPACE / CHECK KEY.NEW/OLD | 前者表示还需腾出 64 MiB；后者表示存在中断留下的文件，先备份并核对 `.secure/key.new` 或 `.secure/key.old` |
 | KEY… ERROR / BACK UP NOW | 根密钥冗余异常；优先在允许操作后备份，保留原设备，不忽略告警 |
 | SD ERR / STORAGE REQUIRED | 检查卡、供电和安全卷；先安全弹出电脑磁盘，再让设备访问 |
 | EJECT HOST / USB SD BUSY | 电脑仍拥有磁盘，先安全弹出并等待 Off |
@@ -440,4 +466,7 @@ USB Key 显示的卷内根目录
 | 程序卡住 | 等待有界硬件操作完成；交互 UI 可尝试逃生长按，VM 卡死可能必须重启 |
 
 没有忘记 PIN 的普通菜单绕过功能。修改 PIN 不会正常删除凭据，重建或擦除不是改 PIN 的替代方法。
+
+![内部密钥擦除后默认 PIN 恢复提示](images/pin-erased.png)
+
 更多界面及错误状态见 [全部图册](images/README.md)，技术排查见 [文档索引](api-reference.md)。

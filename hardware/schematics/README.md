@@ -2,8 +2,4 @@
 
 简体中文 | [English](README.en.md)
 
-本目录用于保存PWKS2产品原理图PDF及可提供的EDA源工程。
-当前尚未提供可确认的产品原理图，目录内不放入占位电路或其他产品图纸。
-
-后续文件请注明硬件修订、文档版本、日期、工具版本及授权范围。
-引脚与供电资料见[硬件规格](../../docs/hardware-spec.md)；机械文件见[3D模型](../3d-models/README.md)。
+[查看产品原理图（PDF）](TORQNYA-S2_PWKS2.pdf)。

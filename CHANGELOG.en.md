@@ -5,6 +5,21 @@
 Only changes checked against the release materials are listed. Host validation
 is distinct from on-device acceptance testing.
 
+## Firmware v1.10.56
+
+- Nine consecutive PIN failures erase the internal volume keys and restore PIN `1234`. Three failures block the current round. A correct PIN clears the accumulated count.
+- Unlock checks and tries to mount the encrypted image. If the image is confirmed invalid, choose to keep it or rebuild. The OLED displays progress, and the device retains the original image until the replacement mounts.
+- Devices on v1.10.55 require the [dedicated PIN journal upgrade procedure](docs/getting-started.en.md#upgrading-from-v11055-to-v11056). Rebuild passed host checks. On-device rebuild verification is pending.
+
+## Firmware v1.10.53–v1.10.55
+
+- Faster USB keyboard typing, web account saves, and post-save list updates.
+- Retired management paths and assets were removed.
+
+## Firmware v1.10.46–v1.10.52
+
+- Added FIDO2 credential protection policies, Ed25519, and read support for OpenSSH resident security keys. Select the SSH credential to download on the device.
+
 ## Firmware v1.10.45
 
 - USB and FIDO2 product identities use TORQNYA-S2.
