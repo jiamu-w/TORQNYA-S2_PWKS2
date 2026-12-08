@@ -1,6 +1,6 @@
 # PWKS2 / TORQNYA-S2
 
-[简体中文](README.cn.md) | English
+[简体中文](README.cn.md) | English | [Project website](https://torqnya-s2.libw.workers.dev/en/)
 
 **Keep your accounts at hand. Build your own tools with Python.**
 
