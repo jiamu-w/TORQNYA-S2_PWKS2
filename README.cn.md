@@ -1,6 +1,6 @@
 # PWKS2 / TORQNYA-S2
 
-简体中文 | [English](README.md) | [项目主页](https://torqnya-s2.libw.workers.dev/)
+简体中文 | [English](README.md) | [项目主页](https://torqnya-s2.jmwen.com/)
 
 **随身管理账号与登录，用 Python 创造自己的工具。**
 
